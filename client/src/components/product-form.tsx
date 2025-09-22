@@ -21,13 +21,13 @@ export default function ProductForm({ product }: ProductFormProps) {
     resolver: zodResolver(insertProductSchema),
     defaultValues: product ? {
       name: product.name,
-      category: product.category,
+      category: product.category as "eletronicos" | "roupas" | "casa" | "livros",
       price: product.price,
       stock: product.stock,
     } : {
       name: "",
-      category: "",
-      price: "0",
+      category: undefined,
+      price: "",
       stock: 0,
     },
   });
@@ -96,7 +96,7 @@ export default function ProductForm({ product }: ProductFormProps) {
 
       <div>
         <Label htmlFor="category">Categoria</Label>
-        <Select value={form.watch("category")} onValueChange={(value) => form.setValue("category", value)}>
+        <Select value={form.watch("category")} onValueChange={(value) => form.setValue("category", value as "eletronicos" | "roupas" | "casa" | "livros")}>
           <SelectTrigger data-testid="select-product-category">
             <SelectValue placeholder="Selecione uma categoria" />
           </SelectTrigger>
@@ -116,12 +116,12 @@ export default function ProductForm({ product }: ProductFormProps) {
         <Label htmlFor="price">Preço</Label>
         <Input
           id="price"
-          type="number"
-          step="0.01"
+          type="text"
           {...form.register("price")}
-          placeholder="0,00"
+          placeholder="10,50 ou 10.50"
           data-testid="input-product-price"
         />
+        <p className="text-xs text-muted-foreground mt-1">Aceita formatos: 10,50 ou 10.50</p>
         {form.formState.errors.price && (
           <p className="text-sm text-red-500 mt-1">{form.formState.errors.price.message}</p>
         )}
